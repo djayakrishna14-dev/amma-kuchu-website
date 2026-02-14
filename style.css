@@ -172,7 +172,6 @@ ul {
   background: var(--sage-dark);
   transform: scale(1.03);
   opacity: 0.96;
-  box-shadow: var(--shadow-hover);
 }
 
 .btn--outline {
@@ -336,7 +335,7 @@ ul {
   color: var(--sage-dark);
 }
 
-/* ----- Hero ----- */
+/* ----- Hero: premium, elegant, subtle animation ----- */
 .hero {
   position: relative;
   min-height: 100vh;
@@ -353,8 +352,70 @@ ul {
 .hero__bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(165deg, var(--blush-soft) 0%, var(--cream) 35%, var(--cream) 70%, rgba(143, 175, 157, 0.12) 100%);
+  background: linear-gradient(165deg, var(--blush-soft) 0%, var(--cream) 35%, var(--cream) 70%, rgba(143, 175, 157, 0.15) 100%);
+  z-index: -2;
+  animation: heroGradient 12s ease-in-out infinite;
+}
+
+@keyframes heroGradient {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.hero__shapes {
+  position: absolute;
+  inset: 0;
   z-index: -1;
+  pointer-events: none;
+}
+
+.hero__shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(216, 167, 177, 0.15);
+  animation: heroFloat 18s ease-in-out infinite;
+}
+
+.hero__shape:nth-child(1) {
+  width: min(280px, 60vw);
+  height: min(280px, 60vw);
+  top: 10%;
+  left: 5%;
+  animation-delay: 0s;
+}
+
+.hero__shape:nth-child(2) {
+  width: min(180px, 40vw);
+  height: min(180px, 40vw);
+  bottom: 15%;
+  right: 8%;
+  background: rgba(143, 175, 157, 0.12);
+  animation-delay: -6s;
+}
+
+.hero__shape:nth-child(3) {
+  width: min(120px, 28vw);
+  height: min(120px, 28vw);
+  top: 50%;
+  right: 15%;
+  background: rgba(232, 196, 204, 0.2);
+  animation-delay: -12s;
+}
+
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(8px, -12px) scale(1.02);
+  }
+  66% {
+    transform: translate(-6px, 8px) scale(0.98);
+  }
 }
 
 .hero__content {
@@ -398,6 +459,12 @@ ul {
 
 .hero__cta {
   animation: heroFade 1s ease-out 0.25s both;
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.hero__cta:hover {
+  transform: scale(1.03);
+  opacity: 0.96;
 }
 
 /* ----- Products ----- */
@@ -422,13 +489,12 @@ ul {
   border-radius: var(--radius);
   overflow: hidden;
   box-shadow: var(--shadow-card);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: transform var(--transition);
   min-width: 0;
 }
 
 .card:hover {
   transform: scale(1.03);
-  box-shadow: var(--shadow-hover);
 }
 
 .card__img-wrap {
@@ -511,7 +577,9 @@ ul {
 }
 
 .products__more-wrap {
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   margin-top: 2.5rem;
 }
 
@@ -722,6 +790,18 @@ ul {
   }
 }
 
+/* Responsive: 360px, 768px, 1024px, 1440px — no overflow, aligned modal */
+@media (max-width: 359px) {
+  .contact__actions {
+    flex-direction: column;
+  }
+
+  .contact__btn {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 /* ----- Reveal (fade-in on scroll) ----- */
 .reveal {
   opacity: 0;
@@ -763,16 +843,20 @@ ul {
   overflow-wrap: break-word;
 }
 
-/* ----- Contact (unified section + card) ----- */
+/* ----- Contact (unified section + card): flexbox centering ----- */
 .contact__card {
   max-width: 420px;
+  width: 100%;
   margin-inline: auto;
   padding: 2rem;
   background: var(--white);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
-  text-align: center;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .contact__name {
@@ -781,6 +865,7 @@ ul {
   font-weight: 600;
   color: var(--charcoal);
   margin-bottom: 0.25rem;
+  text-align: center;
 }
 
 .contact__phone {
@@ -801,13 +886,15 @@ ul {
   flex-wrap: wrap;
   gap: 0.75rem;
   justify-content: center;
-  align-items: stretch;
+  align-items: center;
+  width: 100%;
 }
 
 .contact__btn {
   min-height: 44px;
   flex: 1 1 140px;
   min-width: 0;
+  max-width: 100%;
 }
 
 /* Contact: mobile — stack buttons full-width */
@@ -931,6 +1018,14 @@ ul {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .hero__bg {
+    animation: none;
+  }
+
+  .hero__shape {
+    animation: none;
   }
 
   .hero__content,

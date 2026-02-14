@@ -10,6 +10,7 @@
   var INITIAL_DISPLAY = 6;
   var VIEW_MORE_COUNT = 3;
 
+  /* Product data: each supports 1–4 images. Gallery renders from images[] dynamically. */
   var products = [
     {
       id: "1",
@@ -20,7 +21,8 @@
       images: [
         "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80",
         "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80",
-        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80"
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order the Silk Thread Tassel Set (₹599)."
     },
@@ -32,7 +34,8 @@
       previewText: "Pearls and fine thread for special occasions",
       images: [
         "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80",
-        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order Pearl & Thread Tassels (₹899)."
     },
@@ -44,7 +47,9 @@
       previewText: "Zari work on cotton thread",
       images: [
         "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80",
-        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80",
+        "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order Zari Border Tassels (₹749)."
     },
@@ -68,7 +73,8 @@
       previewText: "Premium silk and pearls for your day",
       images: [
         "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80",
-        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80"
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order Bridal Tassel Set (₹1,299)."
     },
@@ -80,7 +86,8 @@
       previewText: "Six mini tassels, assorted colours",
       images: [
         "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80",
-        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80",
+        "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order Mini Tassel Pack (₹349)."
     },
@@ -91,7 +98,8 @@
       description: "Timeless silk tassels in classic colours. Perfect for traditional drapes.",
       previewText: "Classic colours for traditional wear",
       images: [
-        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80",
+        "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order Classic Silk Set (₹699)."
     },
@@ -102,7 +110,9 @@
       description: "Elegant pair for festive occasions. Hand-finished with care.",
       previewText: "Elegant pair for festivals",
       images: [
-        "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80"
+        "https://images.unsplash.com/photo-1558171813-4c088753af78?w=800&q=80",
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order Festive Tassel Pair (₹549)."
     },
@@ -113,7 +123,8 @@
       description: "Designer collection with unique colour combinations. Limited pieces.",
       previewText: "Unique colours, limited edition",
       images: [
-        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80"
+        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&q=80",
+        "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&q=80"
       ],
       whatsappText: "Hi I would like to order Designer Tassel Set (₹999)."
     }
@@ -168,12 +179,13 @@
   }
 
   function renderProductsSlice(start, count) {
-    for (var i = start; i < start + count && i < products.length; i++) {
+    var end = Math.min(start + count, products.length);
+    for (var i = start; i < end; i++) {
       renderProductCard(products[i], displayedCount > 0);
     }
-    displayedCount = Math.min(displayedCount + count, products.length);
+    displayedCount = end;
     updateViewMoreButton();
-    if (displayedCount > INITIAL_DISPLAY) {
+    if (displayedCount > INITIAL_DISPLAY && end > start) {
       var nodes = document.querySelectorAll("#products-grid .card");
       if (nodes.length && nodes[nodes.length - 1]) {
         nodes[nodes.length - 1].scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -184,11 +196,9 @@
   function updateViewMoreButton() {
     var btn = document.getElementById("view-more-btn");
     if (!btn) return;
-    if (displayedCount >= products.length) {
-      btn.style.display = "none";
-    } else {
-      btn.style.display = "";
-    }
+    var allLoaded = displayedCount >= products.length;
+    btn.textContent = allLoaded ? "Back to Top" : "View More";
+    btn.setAttribute("aria-label", allLoaded ? "Scroll to top" : "View more products");
   }
 
   function openModal(productId) {
@@ -212,20 +222,21 @@
     descEl.textContent = product.description;
     waEl.href = waUrl(WHATSAPP_NUMBER, product.whatsappText);
 
+    var displayImages = (product.images || []).slice(0, 4);
     var wrap = modal.querySelector(".modal__gallery-wrap");
-    if (wrap) wrap.classList.toggle("modal__gallery-wrap--single", product.images.length <= 1);
+    if (wrap) wrap.classList.toggle("modal__gallery-wrap--single", displayImages.length <= 1);
 
     gallery.innerHTML = "";
-    product.images.forEach(function (src, i) {
+    displayImages.forEach(function (src) {
       var slide = document.createElement("div");
       slide.className = "modal__gallery-slide";
-      slide.innerHTML = '<img src="' + src + '" alt="">';
+      slide.innerHTML = '<img src="' + src + '" alt="" loading="lazy">';
       gallery.appendChild(slide);
     });
 
     dots.innerHTML = "";
-    if (product.images.length > 1) {
-      for (var j = 0; j < product.images.length; j++) {
+    if (displayImages.length > 1) {
+      for (var j = 0; j < displayImages.length; j++) {
         var dot = document.createElement("button");
         dot.type = "button";
         dot.className = "modal__dot" + (j === 0 ? " is-active" : "");
@@ -261,8 +272,9 @@
   }
 
   function setGalleryIndex(index) {
-    if (!currentProduct || !currentProduct.images.length) return;
-    var n = currentProduct.images.length;
+    var galleryEl = document.getElementById("modal-gallery");
+    var n = galleryEl ? galleryEl.childElementCount : 0;
+    if (!n) return;
     modalGalleryIndex = ((index % n) + n) % n;
 
     var gallery = document.getElementById("modal-gallery");
@@ -317,7 +329,11 @@
     var btn = document.getElementById("view-more-btn");
     if (!btn) return;
     btn.addEventListener("click", function () {
-      renderProductsSlice(displayedCount, VIEW_MORE_COUNT);
+      if (displayedCount >= products.length) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        renderProductsSlice(displayedCount, VIEW_MORE_COUNT);
+      }
     });
   }
 
